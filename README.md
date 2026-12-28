@@ -7,13 +7,32 @@ It covers every generation endpoint in the API docs: text to image, image editin
 
 ## Setup
 
+You need Node.js 20 or newer and an API key from https://console.higgsfield.ai.
+
+**Claude Code**
+
 ```sh
-bun install
-bun run build
-claude mcp add --scope user higgsfield-api -- node /absolute/path/to/higgsfield-api-mcp/dist/index.js
+claude mcp add --scope user higgsfield-api -e HF_API_KEY_ID=your_key_id -e HF_API_KEY_SECRET=your_key_secret -- npx -y higgsfield-api-mcp
 ```
 
-Create a key at https://console.higgsfield.ai and set it in the environment of the MCP client:
+**Other clients** (Claude Desktop, Cursor and others that use the `mcpServers` format)
+
+```json
+{
+  "mcpServers": {
+    "higgsfield-api": {
+      "command": "npx",
+      "args": ["-y", "higgsfield-api-mcp"],
+      "env": {
+        "HF_API_KEY_ID": "your_key_id",
+        "HF_API_KEY_SECRET": "your_key_secret"
+      }
+    }
+  }
+}
+```
+
+Environment variables:
 
 | Variable | |
 | - | - |
@@ -50,5 +69,11 @@ The SDK's v2 client only submits and polls, so the other endpoints are called di
 - **Uploads.** The SDK leaves out the `x-amz-tagging` header that the upload docs require.
 
 ## Development
+
+```sh
+bun install
+bun run build
+claude mcp add --scope user higgsfield-api -- node /absolute/path/to/higgsfield-api-mcp/dist/index.js
+```
 
 `bun run test` runs against a local fake API and costs nothing.

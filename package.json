@@ -2,7 +2,15 @@
   "name": "higgsfield-api-mcp",
   "version": "0.1.0",
   "description": "MCP server for the Higgsfield API, built on the official TypeScript SDK. Uses your API balance, not the web app's credits.",
-  "private": true,
+  "license": "MIT",
+  "author": "Guilherme Kauã da Silva",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guikaua12/higgsfield-api-mcp.git"
+  },
+  "homepage": "https://github.com/guikaua12/higgsfield-api-mcp#readme",
+  "bugs": "https://github.com/guikaua12/higgsfield-api-mcp/issues",
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "higgsfield", "image-generation", "video-generation"],
   "type": "module",
   "bin": {
     "higgsfield-api-mcp": "dist/index.js"
@@ -16,6 +24,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "start": "node dist/index.js",
+    "prepublishOnly": "tsc --noEmit && vitest run && tsc -p tsconfig.build.json",
     "sync-catalog": "tsx scripts/sync-catalog.ts"
   },
   "dependencies": {
