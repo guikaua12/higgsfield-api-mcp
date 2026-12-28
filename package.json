@@ -1,0 +1,34 @@
+{
+  "name": "higgsfield-api-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for the Higgsfield API, built on the official TypeScript SDK. Uses your API balance, not the web app's credits.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "higgsfield-api-mcp": "dist/index.js"
+  },
+  "files": ["dist", "data"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "start": "node dist/index.js",
+    "sync-catalog": "tsx scripts/sync-catalog.ts"
+  },
+  "dependencies": {
+    "@higgsfield/client": "^0.2.6",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
