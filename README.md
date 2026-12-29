@@ -1,6 +1,7 @@
 # higgsfield-api-mcp
 
 An MCP server for the [Higgsfield API](https://docs.higgsfield.ai), built on the official TypeScript SDK (`@higgsfield/client`). It bills your **API balance**, not the credits of the Higgsfield web app.
+
 The reason i built this is because the official Higgsfield MCP and CLI doesn't support their own API (lol), it only supports the normal oauth, which bills the web app credits.
 
 It covers every generation endpoint in the API docs: text to image, image editing, text/image/reference to video, video editing and extension, motion transfer and Soul ID characters.
